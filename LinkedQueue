@@ -1,0 +1,64 @@
+class LinkedQueue {
+
+    class Node {
+        int data;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    Node front = null;
+    Node rear = null;
+    int count = 0;
+
+    // Enqueue
+    void enqueue(int data) {
+        Node newNode = new Node(data);
+
+        if (rear == null) {
+            front = rear = newNode;
+        } else {
+            rear.next = newNode;
+            rear = newNode;
+        }
+
+        count++;
+    }
+
+    // Dequeue
+    int dequeue() {
+        if (front == null) {
+            throw new RuntimeException("Queue is Empty");
+        }
+
+        int value = front.data;
+        front = front.next;
+
+        if (front == null) {
+            rear = null;
+        }
+
+        count--;
+        return value;
+    }
+
+    // Size
+    int size() {
+        return count;
+    }
+
+    public static void main(String[] args) {
+
+        LinkedQueue q = new LinkedQueue();
+
+        q.enqueue(10);
+        q.enqueue(20);
+        q.enqueue(30);
+
+        System.out.println("Dequeue: " + q.dequeue());
+        System.out.println("Size: " + q.size());
+    }
+}

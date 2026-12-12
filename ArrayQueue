@@ -1,0 +1,52 @@
+class ArrayQueue {
+
+    int[] queue = new int[5];
+
+    int front = 0;
+    int rear = -1;
+    int count = 0;
+
+    // Enqueue
+    void enqueue(int data) {
+
+        if (count == queue.length) {
+            throw new RuntimeException("Queue is Full");
+        }
+
+        rear = (rear + 1) % queue.length;
+        queue[rear] = data;
+        count++;
+    }
+
+    // Dequeue
+    int dequeue() {
+
+        if (count == 0) {
+            throw new RuntimeException("Queue is Empty");
+        }
+
+        int value = queue[front];
+
+        front = (front + 1) % queue.length;
+        count--;
+
+        return value;
+    }
+
+    // Size
+    int size() {
+        return count;
+    }
+
+    public static void main(String[] args) {
+
+        ArrayQueue q = new ArrayQueue();
+
+        q.enqueue(10);
+        q.enqueue(20);
+        q.enqueue(30);
+
+        System.out.println("Dequeue: " + q.dequeue());
+        System.out.println("Size: " + q.size());
+    }
+}

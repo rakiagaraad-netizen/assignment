@@ -1,0 +1,25 @@
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class QueueExample {
+
+    public static void main(String[] args) {
+
+        Queue<Integer> q = new LinkedList<>();
+
+        // Enqueue
+        q.add(10);
+        q.add(20);
+        q.add(30);
+
+        System.out.println("Queue: " + q);
+
+        // Dequeue
+        System.out.println("Dequeue: " + q.remove());
+
+        // Size
+        System.out.println("Size: " + q.size());
+
+        System.out.println("Queue: " + q);
+    }
+}
